@@ -39,7 +39,7 @@ Path: `data/difficultraids/tags/items/vindicator/axes_raiddifficulty`.
 
 Path: `data/difficultraids/tags/items/warrior/swords_raiddifficulty`.
 
-## Shaman – Debuff Mob Effects
+## Shaman – Debuff MobEffects
 *This configures which MobEffects Shamans can apply through their debuff projectiles.*
 
 Path: `data/difficultraids/tags/mob_effect/shaman/effects_raiddifficulty`.
