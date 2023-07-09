@@ -10,7 +10,7 @@ __Examples of the datapack contents can be found [in the source code](https://gi
 
 
 ## Necromancers – Minion EntityTypes
-*This configures which EntityTypes will be summoned in the Necromancer's "summon minions" attack.
+*This configures which EntityTypes will be summoned in the Necromancer's "summon minions" attack.*
 
 Path: `data/difficultraids/tags/entity_types/necromancer/minion_types_raiddifficulty`, where raiddifficulty is one of the four added by the mod (hero, legend, master, grandmaster).
 
