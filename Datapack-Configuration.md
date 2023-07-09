@@ -7,38 +7,36 @@ __For each of the following options, there are four possible files that can be e
 
 Examples of the datapack contents can be found [in the source code](https://github.com/Calculus-Master/DifficultRaids/tree/master/src/main/resources/data/difficultraids/tags).
 
+## [Minecraft] Vindicator – Axes
+*This configures which axes Vindicators can spawn with during Raids.*
 
-## Necromancers – Minion EntityTypes
+Path: `data/difficultraids/tags/items/vindicator/axes_raiddifficulty`.
+## [DifficultRaids] Necromancers – Minion EntityTypes
 *This configures which EntityTypes will be summoned in the Necromancer's "summon minions" attack.*
 
 Path: `data/difficultraids/tags/entity_types/necromancer/minion_types_raiddifficulty`.
 
-## Hunter (from HunterIllager) – Swords
-*This configures which swords Hunters can spawn with during Raids.*
-
-Path: `data/difficultraids/tags/items/hunter/swords_raiddifficulty`.
-
-## Legioner (from It Takes a Pillage) – Swords
-*This configures which swords Legioners can spawn with during Raids.*
-
-Path: `data/difficultraids/tags/items/legioner/swords_raiddifficulty`.
-
-## Skirmisher (from It Takes a Pillage) – Axes
-*This configures which axes Skirmishers can spawn with during Raids.*
-
-Path: `data/difficultraids/tags/items/skirmisher/axes_raiddifficulty`.
-
-## Vindicator – Axes
-*This configures which axes Vindicators can spawn with during Raids.*
-
-Path: `data/difficultraids/tags/items/vindicator/axes_raiddifficulty`.
-
-## Warrior – Swords
+## [DifficultRaids] Warrior – Swords
 *This configures which swords Warriors can spawn with during Raids.*
 
 Path: `data/difficultraids/tags/items/warrior/swords_raiddifficulty`.
 
-## Shaman – Debuff MobEffects
+## [DifficultRaids] Shaman – Debuff MobEffects
 *This configures which MobEffects Shamans can apply through their debuff projectiles.*
 
 Path: `data/difficultraids/tags/mob_effect/shaman/effects_raiddifficulty`.
+
+## [HunterIllager] Hunter – Swords
+*This configures which swords Hunters can spawn with during Raids.*
+
+Path: `data/difficultraids/tags/items/hunter/swords_raiddifficulty`.
+
+## [It Takes a Pillage] Legioner – Swords
+*This configures which swords Legioners can spawn with during Raids.*
+
+Path: `data/difficultraids/tags/items/legioner/swords_raiddifficulty`.
+
+## [It Takes a Pillage] Skirmisher – Axes
+*This configures which axes Skirmishers can spawn with during Raids.*
+
+Path: `data/difficultraids/tags/items/skirmisher/axes_raiddifficulty`.
