@@ -11,7 +11,8 @@ Examples of the datapack contents can be found [in the source code](https://gith
 *This configures which axes Vindicators can spawn with during Raids.*
 
 Path: `data/difficultraids/tags/items/vindicator/axes_raiddifficulty`.
-## [DifficultRaids] Necromancers – Minion EntityTypes
+
+## [DifficultRaids] Necromancer – Minion EntityTypes
 *This configures which EntityTypes will be summoned in the Necromancer's "summon minions" attack.*
 
 Path: `data/difficultraids/tags/entity_types/necromancer/minion_types_raiddifficulty`.
