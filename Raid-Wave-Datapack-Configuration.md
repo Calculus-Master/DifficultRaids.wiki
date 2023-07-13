@@ -1,0 +1,2 @@
+DifficultRaids allows you to fully customize Raid waves using Datapacks.
+This includes what raiders can spawn, what wave they spawn on, how many spawn per wave, and how many waves are in a Raid based on the Level difficulty.
