@@ -80,7 +80,7 @@ This may sound complicated! Let's go through an example.
 Given this raid entry, we can see that there's entries for Waves 1 and 2. If I were to start an Easy Raid, and the overflow mode config option was set to `ZERO`, then **no** Pillagers would spawn on Wave 3. If the config option was set to `REPEAT`, then **3** Pillagers would spawn on Wave 3 (as that is the last entry in the list).
 
 
-## Replace vs Modify JSON Files
+## Replacer vs Modifier JSON Files
 The final bit of information is whether a JSON file is flagged to be a **replacer** or a **modifier**. I briefly hinted at this at the start of this page.
 
 ***ALL JSON FILES*** in the `data/difficultraids/raids/` directory are considered **replacers**.
