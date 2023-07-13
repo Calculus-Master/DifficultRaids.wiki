@@ -104,7 +104,7 @@ Given this datapack JSON (registered under `data/difficultraids/raids/hero.json`
 This would completely replace the internal spawn counts given for Pillagers on Legend, and make it `[0, 2]`.
 
 **Modifier** files will *add* or *subtract* the input wave counts from the default. This means negative numbers are supported.
-For example (registered under `data/epicdatapack/hero.json`):
+For example (registered under `data/raids/epicdatapack/hero.json`):
 ```json
 {
   "difficulty": "HERO",
@@ -116,8 +116,15 @@ For example (registered under `data/epicdatapack/hero.json`):
   ]
 }
 ```
-On Wave 1, this would add 1 Pillager to the default spawn counts.
-On Wave 2, this would subtract 1 Pillager from the default spawn counts.
-On Wave 3, this would add 3 Pillagers to the default spawn counts.
+* On Wave 1, this would add 1 Pillager to the default spawn counts.
+* On Wave 2, this would subtract 1 Pillager from the default spawn counts.
+* On Wave 3, this would add 3 Pillagers to the default spawn counts.
+
 And so on. DifficultRaids will clamp the final result to a positive number, so if datapacks manage to subtract a raider's spawn count enough such that it becomes negative, the mod will make that 0 to avoid any errors.
 Using a value of 0 will not influence the spawn counts (since you're adding 0).
+
+
+You can create multiple JSON files, and use multiple directories if you want to separate out all your edits.
+Say you want to completely replace Vindicator spawns, but add a few Pillagers. All you would need to do is create a JSON for the Vindicator replacements (under `data/difficultraids/raids/some_file_name.json`), and place the Pillager modifier JSON under `data/some_datapack_name/raids/another_file_name.json`. If you want to edit multiple Raid Difficulties, make separate JSON files for each one. A single file can only edit one Raid Difficulty (as specified earlier in this page).
+
+Edit to your heart's content!
