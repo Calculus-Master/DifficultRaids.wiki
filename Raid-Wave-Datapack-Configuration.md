@@ -128,3 +128,4 @@ You can create multiple JSON files, and use multiple directories if you want to 
 Say you want to completely replace Vindicator spawns, but add a few Pillagers. All you would need to do is create a JSON for the Vindicator replacements (under `data/difficultraids/raids/some_file_name.json`), and place the Pillager modifier JSON under `data/some_datapack_name/raids/another_file_name.json`. If you want to edit multiple Raid Difficulties, make separate JSON files for each one. A single file can only edit one Raid Difficulty (as specified earlier in this page).
 
 Edit to your heart's content!
+If you want to test to see if your changes were reflected in game, use the `/difficultraids_dumpwaves` command, and check the console.
