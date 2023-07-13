@@ -60,11 +60,64 @@ Raid.RaiderType.create("PILLAGER", EntityType.PILLAGER, new int[]{0, 4, 3, 3, 4,
 
 If you're a datapack/modpack author, feel free to check out the DifficultRaids registry class [here](https://github.com/Calculus-Master/DifficultRaids/blob/master/src/main/java/com/calculusmaster/difficultraids/raids/RaidEnemyRegistry.java) if the raider you're editing has been implicitly added, or look for the above line of code in the mod's source code. If the mod is not open source, then you'll have to contact the mod author for this information.
 
-The `wave_counts` field is the number of the raider you specified that will spawn in each wave of the Raid. ***The first number in the list must be 0***. Minecraft does this such that the index of the wave count lines up with the wave number. The raiders that spawn in the 1st wave will use the number in index 1 of the list, for example (if you're not familiar with programming, list indices start at 0, so index 1 is the 2nd element in the list).
+The `wave_counts` field is the number of the raider you specified that will spawn in each wave of the Raid. ***The first number in the list must be 0***. Minecraft does this such that the index of the wave count lines up with the wave number. The raiders that spawn in the 1st wave will use the number in index 1 of the list, for example (if you're not familiar with programming, list indices start at 0, so index 1 is the 2nd element in the list). If you put any other number, it'll just get ignored (like the 0 does).
+
 In the Pillager example above, I've inputted this for the `wave_counts`: `[0, 4, 3, 3, 4, 5, 5, 3]`. This means 4 Pillagers will spawn on wave 1 of a Hero raid.
+
 Another thing to note: the difficulty of the Level (Easy, Normal, Hard) is what determines the number of waves in a Raid. You can make the `wave_counts` list as long as you want, but the number will only be used if that number of waves spawns. The number of waves per difficulty can be edited in the `general.toml` config file for DifficultRaids. For example, if I started an Easy Raid (which spawns 3 waves by default), then wave counts in indices past 3 would not be read since the Raid ends at wave 3.
+
 Along those lines, if the list is made to be **shorter** than the wave count (for example, you're on an Easy Raid, but the list only has 2 elements, meaning only an entry for wave 1), then one of two things can happen. The behavior for this can be edited in the `general.toml` config file.
 * Overflow Mode `ZERO`: If a raider does not have an entry for the current wave, then it will be treated like there's a 0 in that spot, and the raider will not spawn.
 * Overflow Mode `REPEAT`: If a raider does not have an entry for the current wave, then it will use the number for the last entry in the list, and spawn that many times.
 
-This may sound complicated! Let's go through a couple examples.
+This may sound complicated! Let's go through an example.
+```json
+{
+      "raider_type": "PILLAGER",
+      "wave_counts": [0, 4, 3]
+}
+```
+Given this raid entry, we can see that there's entries for Waves 1 and 2. If I were to start an Easy Raid, and the overflow mode config option was set to `ZERO`, then **no** Pillagers would spawn on Wave 3. If the config option was set to `REPEAT`, then **3** Pillagers would spawn on Wave 3 (as that is the last entry in the list).
+
+
+## Replace vs Modify JSON Files
+The final bit of information is whether a JSON file is flagged to be a **replacer** or a **modifier**. I briefly hinted at this at the start of this page.
+
+***ALL JSON FILES*** in the `data/difficultraids/raids/` directory are considered **replacers**.
+All JSON files in any other directory of the format `data/id/raids/` (where id is not difficultraids) are considered **modifiers**.
+
+So what's the difference? 
+
+**Replacer** files will **replace** the DifficultRaids wave counts for a given difficulty. For example, let's take the example of what DifficultRaids defines for Pillager spawns on Legend difficulty: `[0, 4, 3, 3, 4, 5, 5, 3]`.
+Given this datapack JSON (registered under `data/difficultraids/raids/hero.json`:
+```json
+{
+  "difficulty": "HERO",
+  "values": [
+    {
+      "raider_type": "PILLAGER",
+      "wave_counts": [0, 2]
+    }
+  ]
+}
+```
+This would completely replace the internal spawn counts given for Pillagers on Legend, and make it `[0, 2]`.
+
+**Modifier** files will *add* or *subtract* the input wave counts from the default. This means negative numbers are supported.
+For example (registered under `data/epicdatapack/hero.json`):
+```json
+{
+  "difficulty": "HERO",
+  "values": [
+    {
+      "raider_type": "PILLAGER",
+      "wave_counts": [0, 1, -1, 3]
+    }
+  ]
+}
+```
+On Wave 1, this would add 1 Pillager to the default spawn counts.
+On Wave 2, this would subtract 1 Pillager from the default spawn counts.
+On Wave 3, this would add 3 Pillagers to the default spawn counts.
+And so on. DifficultRaids will clamp the final result to a positive number, so if datapacks manage to subtract a raider's spawn count enough such that it becomes negative, the mod will make that 0 to avoid any errors.
+Using a value of 0 will not influence the spawn counts (since you're adding 0).
