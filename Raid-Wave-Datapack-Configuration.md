@@ -48,9 +48,23 @@ Each individual *raider entry* looks like this:
 }
 ```
 The `raider_type` field is the **Raider ID** that a raider is registered as. Be careful, this is **NOT THE REGISTRY ID**! As shown above, the correct entry for the field is `"PILLAGER"`, NOT `"minecraft:pillager"`.
-A list of the raider types DifficultRaids has added implicitly [can be found here](https://github.com/Calculus-Master/DifficultRaids/blob/master/src/main/java/com/calculusmaster/difficultraids/raids/RaidEnemyRegistry.java).
-For modders, this is the ID (the first parameter) you use when adding your mobs to Raids. The line of code looks similar to:
+A list of the raider types DifficultRaids has added implicitly [can be found here](https://github.com/Calculus-Master/DifficultRaids/blob/master/src/main/java/com/calculusmaster/difficultraids/raids/RaidEnemyRegistry.java). These can be copied directly if you want to edit one of those raiders.
+
+***THE RAIDER TYPE IS CASE SENSITIVE!*** Be sure that you are using the correct ID for the raider you are editing, *including the case*.
+If I had written `"pillager"` instead of `"PILLAGER"`, then effectively the edit would be completely ignored because no raider is registered under the `"pillager"` raider type. It won't cause any crashes or issues in-game, but your edit won't be applied.
+
+If you're a mod author, this is the ID (the first parameter) you use when adding your mobs to Raids. The line of code looks similar to:
 ```java
 Raid.RaiderType.create("PILLAGER", EntityType.PILLAGER, new int[]{0, 4, 3, 3, 4, 5, 5, 3});
 ```
-For datapack/modpack authors, feel free to check out the DifficultRaids registry class linked above if the raider you're editing has been implicitly added, or look for the above line of code in the mod's GitHub source. If the mod is not open source, then you'll have to contact the mod author for this information.
+
+If you're a datapack/modpack author, feel free to check out the DifficultRaids registry class [here](https://github.com/Calculus-Master/DifficultRaids/blob/master/src/main/java/com/calculusmaster/difficultraids/raids/RaidEnemyRegistry.java) if the raider you're editing has been implicitly added, or look for the above line of code in the mod's source code. If the mod is not open source, then you'll have to contact the mod author for this information.
+
+The `wave_counts` field is the number of the raider you specified that will spawn in each wave of the Raid. ***The first number in the list must be 0***. Minecraft does this such that the index of the wave count lines up with the wave number. The raiders that spawn in the 1st wave will use the number in index 1 of the list, for example (if you're not familiar with programming, list indices start at 0, so index 1 is the 2nd element in the list).
+In the Pillager example above, I've inputted this for the `wave_counts`: `[0, 4, 3, 3, 4, 5, 5, 3]`. This means 4 Pillagers will spawn on wave 1 of a Hero raid.
+Another thing to note: the difficulty of the Level (Easy, Normal, Hard) is what determines the number of waves in a Raid. You can make the `wave_counts` list as long as you want, but the number will only be used if that number of waves spawns. The number of waves per difficulty can be edited in the `general.toml` config file for DifficultRaids. For example, if I started an Easy Raid (which spawns 3 waves by default), then wave counts in indices past 3 would not be read since the Raid ends at wave 3.
+Along those lines, if the list is made to be **shorter** than the wave count (for example, you're on an Easy Raid, but the list only has 2 elements, meaning only an entry for wave 1), then one of two things can happen. The behavior for this can be edited in the `general.toml` config file.
+* Overflow Mode `ZERO`: If a raider does not have an entry for the current wave, then it will be treated like there's a 0 in that spot, and the raider will not spawn.
+* Overflow Mode `REPEAT`: If a raider does not have an entry for the current wave, then it will use the number for the last entry in the list, and spawn that many times.
+
+This may sound complicated! Let's go through a couple examples.
